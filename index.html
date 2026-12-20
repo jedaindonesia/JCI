@@ -132,7 +132,7 @@ footer .hand{font-size:21px;color:var(--navy);transform:none}
 </main>
 
 <script>
-/* Jeda Check In · logika skoring (identik dengan Excel v10).
+/* Jeda Check In · logika skoring (identik dengan Excel v11).
  * Semua angka dan teks yang boleh diubah ada di CONFIG.
  * Ubah di sini saja; tampilan halaman membaca dari sini. */
 const JEDA = (() => {
@@ -146,7 +146,7 @@ const JEDA = (() => {
 
     // urutan = prioritas saat skor seri
     domains: [
-      { code: "EB", name: "Pemulihan Energi", text: "Tuntutan yang kamu jalani belakangan ini terasa lebih besar dari energi dan dukungan yang tersedia. Ini tidak menunjukkan bahwa kamu kurang kuat. Energi memang terkuras kalau beban tinggi berlangsung lama.", page: "Berfungsi belum tentu baik-baik saja · The Baggage vs The Support" },
+      { code: "EB", name: "Pemulihan Energi", text: "Tuntutan yang kamu jalani belakangan ini terasa lebih besar dari energi dan dukungan yang tersedia. Ini tidak menunjukkan bahwa kamu kurang kuat. Energi memang terkuras kalau beban tinggi berlangsung lama, dan saat energi habis, hal yang dulu membuatmu peduli pada pekerjaan pun bisa ikut terasa hambar.", page: "Berfungsi belum tentu baik-baik saja · The Baggage vs The Support" },
       { code: "LP", name: "Batas yang tegas antara kerja dan hidup pribadi", text: "Pikiranmu sering masih bekerja walau jam kerja sudah selesai. Pulang kerja belum tentu berarti pikiran ikut pulang.", page: "After Work Activity" },
       { code: "RL", name: "Rasa tenang", text: "Kamu jarang mendapat momen yang benar-benar membuat tubuh dan pikiran turun tempo. Aktivitas diam seperti scrolling sering terasa seperti istirahat, padahal belum tentu memulihkan.", page: "After Work Activity" },
       { code: "BL", name: "Hal baru di luar kerja", text: "Hari-harimu di luar kerja mungkin terasa datar. Mempelajari sesuatu yang menantang di luar pekerjaan juga salah satu cara pulih.", page: "After Work Activity" },
@@ -155,12 +155,11 @@ const JEDA = (() => {
       { code: "KP", name: "Rasa mampu dan berkembang", text: "Belakangan kamu ragu pada kemampuanmu, atau merasa tidak berkembang di pekerjaan.", page: "Apa yang sebenarnya kamu butuhkan" },
       { code: "KH", name: "Terhubung dengan orang lain", text: "Banyak obrolan setiap hari, tapi sedikit yang benar-benar mengetahui kondisi kamu sebenarnya.", page: "Apa yang sebenarnya kamu butuhkan" },
       { code: "TB", name: "Kebutuhan tubuh", text: "Tidur, makan, atau bergerak sering kamu tunda. Tubuh sering memberi sinyal lebih dulu sebelum kita menyadarinya.", page: "Apa yang sebenarnya kamu butuhkan" },
-      { code: "AM", name: "Arah dan makna kerja", text: "Kamu mulai mempertanyakan apa yang masih bermakna dari pekerjaanmu, dan ke mana arahnya.", page: "Kerja sebagai bagian dari hidup, bukan seluruhnya" },
     ],
 
     items: {
-      EB: ["EB1", "EB2", "EB3"], LP: ["LP1", "LP2"], RL: ["RL1", "RL2"], BL: ["BL1", "BL2"], KD: ["KD1", "KD2"],
-      TB: ["TB1", "TB2"], OT: ["OT1", "OT2"], KP: ["KP1", "KP2"], KH: ["KH1", "KH2"], AM: ["AM1", "AM2", "AM3"],
+      EB: ["EB1", "EB2", "EB3", "EB4"], LP: ["LP1", "LP2"], RL: ["RL1", "RL2"], BL: ["BL1", "BL2"], KD: ["KD1", "KD2"],
+      TB: ["TB1", "TB2"], OT: ["OT1", "OT2"], KP: ["KP1", "KP2"], KH: ["KH1", "KH2"],
       SP: ["SP1", "SP2", "SP3", "SP4", "SP5"],
     },
     // item berkalimat positif: skor dihitung 6 − jawaban
@@ -179,16 +178,16 @@ const JEDA = (() => {
       { name: "Jeda Sore", tier: 2, time: 2, format: "Kelompok kecil", style: "Kreatif, pakai tangan, skill/knowledge baru", intensity: [1, 1, 1], w: { LP: 2, RL: 1, BL: 2, KP: 2, KH: 1, TB: 1 },
         desc: "Kelas 2 jam sepulang kerja: pottery, masak, sketsa, yoga, atau sound bath. Membantu pikiran lepas dari kerja lewat mempelajari hal baru atau mengerjakan sesuatu dengan menggerakan anggota tubuh.",
         price: "2 jam sepulang kerja · Rp349.000/kelas · Rp999.000/4 kelas", short: "kelas 2 jam sepulang kerja untuk berkarya atau belajar hal baru" },
-      { name: "Jeda Circle", tier: 1, time: 2, format: "Kelompok kecil", style: "Ngobrol dan didengar", intensity: [1, 1, 1], w: { LP: 2, OT: 2, KP: 1, KH: 2, AM: 1 },
+      { name: "Jeda Circle", tier: 1, time: 2, format: "Kelompok kecil", style: "Ngobrol dan didengar", intensity: [1, 1, 1], w: { LP: 2, OT: 2, KP: 1, KH: 2 },
         desc: "Kelompok cerita 5–10 pekerja, dua kali sebulan, dipandu fasilitator terlatih. Ruang untuk didengar dan menyadari bahwa kamu tidak sendirian.",
         price: "2 pertemuan sebulan · Rp299.000/bulan", short: "kelompok kecil 5–10 orang" },
-      { name: "Jeda Space", tier: 1, time: 2, format: "1:1 dengan profesional", style: "Ngobrol dan didengar", intensity: [1, 1, 1], w: { EB: 1, KD: 2, OT: 2, KP: 2, AM: 2 },
+      { name: "Jeda Space", tier: 1, time: 2, format: "1:1 dengan profesional", style: "Ngobrol dan didengar", intensity: [1, 1, 1], w: { EB: 2, KD: 2, OT: 2, KP: 2 },
         desc: "Sesi 1:1 selama 60 menit dengan psikolog. Ruang privat untuk membicarakan arah kerja, rasa mampu, atau hal yang terasa berat.",
         price: "60 menit per sesi · Rp199.000/sesi online · Rp499.000/sesi tatap muka · Rp699.000/4 sesi online", short: "sesi 1:1 dengan psikolog" },
       { name: "Jeda Day", tier: 2, time: 3, format: "Kelompok kecil", style: "Di alam terbuka, terkoneksi dengan orang lain", intensity: [0, 1, 1], w: { EB: 1, LP: 2, RL: 2, KD: 1, KH: 1, TB: 1 },
         desc: "Satu hari di alam Sentul atau Bogor, dengan makan siang, aktivitas, dan fasilitator. Jarak sehari penuh dari rutinitas untuk lepas dan rileks.",
         price: "1 hari · Rp399.000/orang", short: "satu hari di alam bersama kelompok kecil" },
-      { name: "Jeda Trip", tier: 3, time: 4, format: "Kelompok kecil", style: "Di alam terbuka, terkoneksi dengan orang lain", intensity: [0, 0, 1], w: { EB: 2, LP: 2, KH: 1, TB: 1, AM: 2 },
+      { name: "Jeda Trip", tier: 3, time: 4, format: "Kelompok kecil", style: "Di alam terbuka, terkoneksi dengan orang lain", intensity: [0, 0, 1], w: { EB: 2, LP: 2, KH: 1, TB: 1 },
         desc: "Slow travel 2 hari 1 malam di Rumah Jeda, termasuk menginap, makan, aktivitas, dan fasilitator. Untuk kamu yang butuh jarak lebih panjang dan ruang untuk melihat arah.",
         price: "2 hari 1 malam · Rp1.750.000 kamar berbagi · Rp2.750.000 kamar sendiri", short: "slow travel 2 hari 1 malam" },
     ],
@@ -368,6 +367,8 @@ const JEDA = (() => {
     const answers = {};
     const all = [...Object.values(CONFIG.items).flat()];
     for (const c of all) answers[c] = parseAnswer(get(c)) ?? undefined;
+    // v10 mengirim item ini sebagai AM2; sejak v11 dihitung sebagai EB4
+    if (answers.EB4 === undefined) answers.EB4 = parseAnswer(get("AM2")) ?? undefined;
     const prefs = {
       waktu: parsePref("waktu", get("waktu")), format: parsePref("format", get("format")),
       cara: parsePref("cara", get("cara")), anggaran: parsePref("anggaran", get("anggaran")),
